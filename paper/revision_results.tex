@@ -1,0 +1,59 @@
+\section{RQ1: Reproducibility of Local Exchanges}
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{figures/exchange.pdf}
+\caption{Utterance edit changes under opposite local exchanges and between seeds at a fixed allocation (left). Direction categories compare the signs of the two group sums under normalized scoring (right). Four frames use the pilot cohort. Eight and sixteen frames share the development cohort.}
+\label{fig:exchange}
+\end{figure*}
+
+\paragraph{Original pilot and stop decision.}
+The development audit established the frame and seed protocol. Across 32 phrases per band, 26 tight-band and 27 mild-band slopes were zero before normalization (24 and 25 afterward); both band medians were zero. In the original four-frame pilot, five of sixteen pairs had two nonzero direction sums, and three of those five agreed. On independent seeds, the selected allocation changed CER by $-0.30$ percentage points versus uniform, with a 95\% interval of $[-1.80,0.00]$. The same estimate held against the confirmation version of the equal-budget uniform control. Its 32 re-rendered waveforms were byte-identical to the matching ordinary uniform outputs, so the comparisons offer one distinct confirmation control. The original gate returned \texttt{NO-GO}. The equal-budget search selected from six uniform renders in its selection stage, while the confirmation control used fresh common seeds.
+
+\paragraph{Script and numeral diagnosis.}
+On archived development natural outputs, CER changed from 45.56\% to 6.67\% after harmonizing script and bounded number forms. In one actual phrase (dev\_01, first reference), the characters for \emph{inside} and the classifier \emph{occasion} used Traditional forms (U+88E1 and U+5834) where the reference used Simplified forms (U+91CC and U+573A). The phrase changed from two edits to zero. In the following phrase the reference meant \emph{stone steps}, but Whisper decoded \emph{timing}. This changed from five edits to two, retaining the lexical discrepancy. In dev\_05, verbalizing 28 and 37 as their Mandarin cardinal forms preserved the reference quantities and reduced the error count from eight to two. The remaining errors were in proper names. The transcript alone cannot assign the remaining error to synthesis or recognition. The normalized four-frame confirmation estimate remained $-0.30$ points with upper bound zero. Normalization changed the original sign counts (same, opposite, zero-involved) from 3/2/11 to 3/1/12. The rescoring is a post hoc measurement diagnosis of the same archived transcriptions.
+
+\begin{table*}[t]\centering\small
+\begin{tabular}{llrrrlr}
+\toprule
+Cohort & Exchange & Utterance ties & Phrase ties & Stable sign pairs & Selected minus uniform CER (pp) & Paired $d_z$\\
+\midrule
+Pilot & 4 frames & 46/64 & -- & 3/16 & $-0.30\ [-1.80,0.00]$ & $-0.25$\\
+Development & 8 frames & 51/64 & 111/128 & 1/16 & $+0.28\ [-0.61,+1.55]$ & $+0.17$\\
+Development & 16 frames & 51/64 & 106/128 & 1/16 & $+0.14\ [-0.60,+0.84]$ & $+0.10$\\
+\bottomrule
+\end{tabular}
+\caption{Normalized-CER exchange diagnostics. Ties count zero positive-minus-negative edit differences, at the utterance or phrase level. Stable sign pairs agree with a nonzero sign across seed groups. The pilot contrast rescored the originally selected allocation. \(d_z\) standardizes per-pair CER differences averaged over confirmation seeds.}
+\label{tab:exchange}
+\end{table*}
+\paragraph{Larger development exchanges.}
+Table~\ref{tab:exchange} and Fig.~\ref{fig:exchange} show sparse responses at all tested amplitudes. Eight frames produced one agreement, one reversal, and fourteen pairs with at least one zero. Sixteen frames produced one agreement, two reversals, and thirteen with at least one zero. The absolute utterance edit changes for opposite sixteen-frame directions and for seed changes at the same allocation were 0.344 and 0.333. The eight-frame values were 0.375 and 0.292. These are descriptive contrasts. The confirmation seeds produced no consistent gain against uniform, and the two development checks stopped. Cohort and selection differences limit comparisons with four frames. H2, the proposed sensitivity prediction stage, remained unopened.
+
+\section{RQ2: Compression Regime Analysis}
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{figures/stress.pdf}
+\caption{Development stress sweep with shared codes and two acoustic seeds. Stable asymmetry counts compare signed differences in added phrase errors relative to each seed's natural output. The shaded region lies outside the documented duration-factor range. All ratios reached their raw targets without a render failure.}
+\label{fig:stress}
+\end{figure*}
+
+The documented duration-factor range is 0.50--2.00~\cite{indextts_commit}. The public parameter computes \(\lfloor 1.72Sr\rfloor\) Mel frames for \(S\) decoded semantic time steps and factor \(r\). Our phrase-level controller allocates an integer total with fixed pauses. The stress point 0.40 lies outside the documented range. Below approximately \(1/1.72\), nearest-neighbor resizing can skip input time positions. This calculation supplies a mechanism hypothesis. It cannot attribute observed errors to particular lost positions, CFM sampling, or ASR behavior.
+
+The sweep reuses scores at 1.00--0.60 for the first seed, reconstructing only missing phrase observations with an exact whole-PCM check. Missing seed and lower-ratio observations use the same model and evaluator. Across the seven ratios, all 224 utterance observations hit their target lengths before correction. Normalized CER was 6.11\% at the natural anchor and 4.58\%, 7.50\%, and 12.50\% at 0.80, 0.50, and 0.40, respectively. Against the same-seed natural anchor, the crossed change was $+1.39$ points $[-1.64,+5.08]$ at 0.50 and $+6.39$ $[+2.56,+10.53]$ at 0.40. Cosine fell from 0.805 naturally to 0.629 and 0.550 at the last two points.
+
+\paragraph{Understanding the limited gains of local duration reallocation.}
+At 0.80, 56 of 64 phrase--seed observations retained their natural-anchor edit count. At 0.40, 32 of 64 showed an increase, 31 were unchanged, and one improved. Absolute phrase edit change averaged 1.141 at 0.40, compared with 0.719 between two seeds at that ratio. All 16 pairs satisfied the noncollapse and eight-frame feasibility checks. Five showed the same nonzero relative change across seeds, below the gate of eight. At 0.50 it was three, and the average absolute change was smaller than the seed difference (0.406 versus 0.563). The stress sweep changed the total budget, so its effect estimates describe global compression. The gate withheld a local exchange at 0.40. Local gains under strong compression remain unresolved.
+
+\section{RQ3: Executor Trade-offs}
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{figures/executors.pdf}
+\caption{Held-out outcome and timing trade-offs. The center shows all-trial S2M-minus-alternative CER differences with crossed 95\% intervals. Only the S2M versus Rubber Band contrast at 0.80 was prespecified as primary. The latency panel uses a log scale.}
+\label{fig:executors}
+\end{figure*}
+\input{revision_executor_table}
+
+\paragraph{Content and speaker similarity.}
+At 0.80 S2M and Rubber Band made 207 and 208 edits, respectively, over the same 2,176 reference units. The prespecified normalized difference was $-0.05$ points $[-3.19,+3.30]$. Of 96 pairs, S2M had fewer edits on 16, more on 17, and tied on 63. The second-seed subset gave $-1.64$ points $[-5.18,+0.63]$. The primary interval admits practically relevant differences in either direction and supports no equivalence claim. S2M averaged 0.020 higher WeSpeaker cosine than Rubber Band at 0.80 on the same successful pairs (95\% interval $[0.006,0.034]$). The mean advantage was 0.059 at 0.60 and 0.011 at 0.90, whose interval extended slightly below zero. These secondary estimates describe an embedding-based pattern on the tested speakers.
+
+\paragraph{Timing and correction.}
+S2M and Rubber Band produced exact raw phrase and utterance timing at all four rates (384/384 per method on the primary seed, 64/64 on replay). Segmented atempo had one exact raw utterance through cancellation of phrase errors. Aligned atempo also reached every target, after raw timing MAEs of 15.15--21.57 ms. Across 384 segmented atempo outputs at the primary seed, 51 transcriptions changed after sample correction and 28 changed normalized edit count. Of the 51 text changes, 12 occurred with padding and no trimming, while 39 occurred with trim and fade regions at or below $-35$ dBFS. In the whole-utterance post path, five primary-seed outputs had trim/fade regions above that threshold and none of these five changed transcript; 71 other outputs changed transcript. The energy check measures the edited region rather than audible content loss. Both the segment timing change and the recognizer can affect transcript differences.
+
+\paragraph{Deployment cost and whole-utterance context.}
+At 0.80, times with input ready were 1.013 s for S2M, 0.055 s for Rubber Band, and 0.042 s for atempo. With models resident and generation from text included, the corresponding times were 4.486, 4.553, and 4.540 s. The paired S2M-minus-Rubber Band time difference was 0.958 s [0.919, 1.014] with input ready and $-0.068$ s [$-0.090$, $-0.048$] from text. The whole-utterance path took 3.291 s among successes at this ratio. The S2M-minus-post CER difference was $+0.18$ points with failure scoring and $+1.07$ points on joint successes. Both intervals covered zero. An uninterrupted synthesis context is potentially useful, but this system comparison does not isolate a contextual effect. Its pause detector missed a boundary on one primary-seed pair (four rows) and one second-seed pair (four rows). These remain in the all-trial denominator. The 1,904 planned records include 1,896 successes. The comparisons use equal output budgets, with different measured compute. We prepared randomized, anonymous listening materials. Human judgments have not been collected.

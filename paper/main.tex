@@ -1,0 +1,41 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[pagebackref,breaklinks,colorlinks]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2026}
+\title{On the Limits of Duration Control in Frozen Zero-Shot Text-to-Speech:\\Local Reallocation and Executor Trade-offs}
+\author{Yanjun He}
+\begin{document}
+\maketitle
+\begin{abstract}
+A speech synthesizer can hit an exact duration without preserving the same content or voice characteristics. We study this distinction in frozen Mandarin IndexTTS~2.5. At a shared 0.80 frame budget, four-, eight-, and sixteen-frame exchanges yielded no reproducible reduction in automatic character error rate (CER). In a separate development sweep, stronger compression at 0.40 raised normalized CER by 6.39 percentage points from the natural reference, yet only five of sixteen pairs showed a consistent nonzero phrase asymmetry across seeds. This fell below the threshold for testing a local exchange at that ratio. In a held-out comparison of 96 text--speaker pairs, S2M and Rubber Band both hit the target sample count before correction. The prespecified CER contrast at 0.80 was $-0.05$ percentage points for S2M minus Rubber Band (crossed 95\% interval $[-3.19,3.30]$). With input ready, waveform processing reduced incremental latency. With input generation included, the measured times were close. The results delimit the gains demonstrated for local reallocation and quantify timing, recognition, speaker similarity, and computation separately.
+\end{abstract}
+
+\section{Introduction}
+A dubbing or narration system may have to fit a fixed interval. A frozen zero-shot synthesizer offers two ways to comply. It can change the lengths of acoustic features before waveform synthesis, or it can change the tempo of an existing waveform. Both paths can meet the requested length even when they differ in content or voice characteristics. A further question is whether transferring time between phrases improves a fixed-budget output. This requires a measurable and reproducible difference in how the phrases respond to compression.
+
+We study three questions with Mandarin prompts and one locked IndexTTS~2.5 checkpoint. \textbf{RQ1:} Do local phrase-duration exchanges produce reproducible content-preservation gains? \textbf{RQ2:} Does stronger compression reveal stable phrase-level response asymmetry that could justify local reallocation? \textbf{RQ3:} How do acoustic re-decoding and waveform time-scale modification trade off timing accuracy, content preservation, speaker similarity, and computational cost under matched duration budgets?
+
+Our three contributions are \emph{(i)} a paired local-exchange study that records the stop decision and quantifies how Chinese transcript normalization changes the evidence, \emph{(ii)} a development stress sweep that distinguishes global degradation from cross-seed stability of relative phrase response, and \emph{(iii)} a held-out comparison that measures sample accuracy before correction and separates the costs of input generation and execution.
+
+The code and experimental resources are available at
+\url{https://github.com/GeorgeDinosaur/frozen-tts-duration-control}.
+
+\section{Related Work}
+\paragraph{Target duration and local allocation.}
+IndexTTS~2.5 implements duration control inside the acoustic path~\cite{li2026indextts25}. TED-TTS steers within-utterance duration and emotion during inference in a pretrained synthesizer~\cite{liang2026tedtts}. Target-duration-aware models predict phone durations conditional on an utterance-level total~\cite{eskimez2024tda}. Effendi et al.~\cite{effendi2022duration} use estimated duration distributions to redistribute time in dubbing. DMOSpeech~2 trains a duration predictor with recognition and speaker-similarity rewards and uses best-of-eight utterance durations as a diagnostic~\cite{li2026dmospeech}. These settings motivate measuring whether fixed-budget phrase exchanges can be justified from the response of a frozen acoustic path.
+
+\paragraph{Time-scale modification and segmentation.}
+Mach1 uses local timing cues for nonuniform waveform compression~\cite{covell1998mach1}. Cooke and Aubanel~\cite{cooke2017rate} study time-varying speech-rate adjustment under masking. Comparisons of synthesis-side rate change and waveform modification include HMM synthesis~\cite{kato2011rate,valentini2015compression} and a neural phoneme-duration model with WSOLA~\cite{okamoto2025phoneme}. Sharma et al.~\cite{sharma2021rate} motivate whole-utterance synthesis followed by phrase alignment. Our pause-based implementation is a system comparator to the matched segmented paths.
+
+\input{protocol}
+\input{revision_results}
+
+\section{Limitations and Conclusion}
+The evaluated distribution consists of short Mandarin texts with two or three phrases and a small number of AISHELL-3 reference speakers. CFM noise arrays change shape with duration, including when the base seed repeats. The regulator's temporal downsampling is a plausible contributor under heavy compression, and no contrast isolates it from changes in acoustic inference or recognition. Whisper CER measures automatic transcript agreement. WeSpeaker cosine measures similarity in an embedding space. Human intelligibility, naturalness, and the perceptual impact of correction remain to be evaluated. The secondary intervals are descriptive, with uncertainty tied to the tested speaker clusters.
+
+In this setting the local policy did not demonstrate a repeatable gain. More aggressive global compression revealed shortfalls in content and speaker similarity, with insufficient cross-seed evidence to justify another exchange experiment. Acoustic re-decoding and Rubber Band both achieved exact raw timing. Deployment differences depended on whether a waveform already existed and whether the utterance needed to be segmented after synthesis.
+
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
+\end{document}

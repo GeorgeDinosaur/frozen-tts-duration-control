@@ -1,0 +1,12 @@
+{
+  "id": "zh-cer-v1",
+  "status": "frozen_candidate_for_independent_validation",
+  "historical_scope": "post_hoc_exploratory_only",
+  "transform_order": ["NFKC", "casefold", "ICU Traditional-Simplified", "bounded Arabic numeral verbalization", "retain Unicode L/M/N"],
+  "icu_major": 70,
+  "numeric_policy": "Unaffixed ASCII integers up to four digits use Mandarin cardinal form, except leading-zero runs read digit by digit. Decimal fractions read digit by digit and keep zeros. Preserve ASCII letter-adjacent identifiers, dates, times, signed values, comma groups, fractions and percentages as written until category filtering. No inferred numeric value, no homophone or fuzzy equivalence, no context-specific replacement list.",
+  "failure_penalty": "full normalized reference deletion",
+  "inference": "Reuse frozen Whisper large-v2 settings: zh, transcribe, FP32 CPU, temperature 0.0, condition_on_previous_text false",
+  "bootstrap": {"draws": 1000, "seed": 991, "clusters": ["text_id", "speaker_id"]},
+  "independent_validation": "New public labeled Mandarin utterances from speaker IDs outside the 12 existing subjects, chosen by published filename and duration before ASR. Validate script and score behavior against known transcriptions, then separately validate H1 using entirely new synthesis texts and authorized nonoverlapping speakers after a development-only feasibility design. Keep the original 48 test texts and eight test speakers sealed for inference."
+}

@@ -1,0 +1,26 @@
+{
+  "job": "h3_stress01",
+  "split": "dev",
+  "base_config": "configs/h3_executor.json",
+  "ratios": [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4],
+  "seeds": [3501, 6501],
+  "h3_reuse": "Use completed dev H3 whole scores, timing, and speaker scores at seed 3501. Reconstruct missing phrase PCM only; assert exact whole PCM hash.",
+  "followup_reuse": "Reuse exact dev_followup01 rows at ratios 1.0, 0.9 and 0.8 when allocation, seed, and code hashes match.",
+  "stress_scope": "0.50 is the documented lower duration_factor endpoint. 0.40 is an explicit-frame, out-of-range stress point to test responses after nearest-neighbor temporal downsampling begins. No 0.30 condition.",
+  "exchange_gate": {
+    "ratios_in_priority_order": [0.5, 0.4],
+    "compared_with": 1.0,
+    "min_paired_cer_increase_pp": 2,
+    "min_crossed_95_lower_pp": 0,
+    "min_success_fraction": 0.9,
+    "max_per_utterance_cer_for_noncollapse": 0.35,
+    "min_noncollapsed_pairs_both_seeds": 12,
+    "min_pairs_with_stable_phrase_asymmetry": 8,
+    "asymmetry": "Difference of first-minus-second phrase increases in normalized edit counts relative to same-seed natural anchor. Both seeds must give the same nonzero sign. Mean absolute duration change across phrase/seed records must exceed mean absolute same-duration between-seed difference.",
+    "exchange_frames": 8,
+    "exchange_seed_groups": [[3501, 5501], [6501, 6502]],
+    "per_phrase_minimum_ratio": 0.35,
+    "min_feasible_pairs": 12,
+    "interpretation": "One eligible ratio only. Use seed-group one to select a direction against the opposite direction with zero as tie; contrast the selected direction with uniform in group two. Report all ties/failures, crossed interval and direction agreement. Exploratory only."
+  }
+}

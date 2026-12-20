@@ -1,0 +1,18 @@
+{
+ "scope": "frozen Mandarin IndexTTS 2.5 executor comparison",
+ "ratios": [0.60, 0.70, 0.80, 0.90, 1.00],
+ "methods": ["s2m", "atempo", "rubberband", "post_atempo"],
+ "pause_ms": 120, "rate": 22050, "hop": 256,
+ "t2s_seed": 2401, "primary_seed": 3501, "repeat_seed": 6501,
+ "design_seed": 51377, "bootstrap_seed": 991, "bootstrap_draws": 3000,
+ "primary": {"metric": "zh-cer-v1", "contrast": ["s2m", "rubberband"], "ratio": 0.80, "sided": "two"},
+ "minimum_relevant_cer_pp": 1.0,
+ "duration_tolerance_ms": 80,
+ "min_development_success": 0.90,
+ "max_postsegmentation_failure_fraction": 0.40,
+ "asr": "Whisper large-v2 CUDA FP32, zh, temperature=0, condition_on_previous_text=false, historical exact cache",
+ "runtime": {"rubberband": "Ubuntu jammy rubberband-cli 2.0.0-2 offline defaults", "atempo": "existing FFmpeg build, one filter thread"},
+ "sample": "48 test texts x 2 references, one per gender, 12 texts and six per stratum per speaker; second CFM seed for a fixed 16-pair balanced subset",
+ "failure": "Keep all planned trials. Primary CER penalizes generation failure as full reference deletion; report complete-case effects separately.",
+ "claims": "No confirmed CER superiority if the primary crossed interval covers zero. No equivalence claim. Original and normalized CER report side by side. Findings conditional on frozen model, one language, selected utterances and reference speakers."
+}
